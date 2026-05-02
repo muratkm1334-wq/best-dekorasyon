@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-gold: #d4af37;
+  --color-gold-soft: #b8941f;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #131313;
+  --color-ink-3: #1c1c1c;
+}
+
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #131313;
+  --bg-card: #1c1c1c;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #71717a;
+  --border: rgba(255,255,255,0.1);
+  --card-bg: rgba(255,255,255,0.05);
+}
+
+html.light {
+  --bg-primary: #f8f8f6;
+  --bg-secondary: #f0eeea;
+  --bg-card: #e8e6e0;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --border: rgba(0,0,0,0.08);
+  --card-bg: rgba(0,0,0,0.03);
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+html[dir="rtl"] body {
+  font-family: "Cairo", "Inter", sans-serif;
+}
+
+::selection {
+  background: #d4af37;
+  color: #000;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+html.light ::-webkit-scrollbar-thumb { background: #ccc; }
+
+/* Premium gradient text */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f5d97a 0%, #d4af37 50%, #8a6d1d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+}
+
+/* Grid pattern */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(212,175,55,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,55,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.shimmer {
+  background: linear-gradient(110deg, transparent 30%, rgba(212,175,55,0.18) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 35s linear infinite; }
+
+/* Subtle float */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float { animation: float 5s ease-in-out infinite; }
+
+/* RTL adjustments */
+html[dir="rtl"] .marquee { animation-direction: reverse; }
